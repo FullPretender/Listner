@@ -1,6 +1,6 @@
 """Listner: local voice dictation (faster-whisper, X11)."""
 
-__version__ = "0.1.0"  # single source of truth; bumped by scripts/deploy.sh
+__version__ = "0.2.0"  # single source of truth; bumped by scripts/deploy.sh
 
 
 def build_info() -> dict:
