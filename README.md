@@ -4,16 +4,18 @@
 
 ## Установка
 
+Обычно приложение запускается из меню (установленный AppImage, см. «Релизы и откат»). Для разработки и запуска из исходников:
+
 ```bash
 cd ~/Listner
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-dev.txt
 ```
 
-Системные утилиты (нужны для вставки в активное окно): `xdotool`, `xclip`, а также `libportaudio2` для микрофона.
+Системные утилиты (нужны и AppImage, и запуску из исходников; в AppImage они не упакованы): `xdotool`, `xclip`, `libportaudio2`, `libxcb-cursor0`.
 
 ```bash
-sudo apt install xdotool xclip libportaudio2
+sudo apt install xdotool xclip libportaudio2 libxcb-cursor0
 ```
 
 При первом запуске скачивается модель `small` (~500 МБ), потом интернет не нужен.
@@ -58,7 +60,31 @@ sudo apt install xdotool xclip libportaudio2
 .venv/bin/python -m pytest      # юнит-тесты (интеграционный тест модели пропускается, если модель не скачана)
 ```
 
-Структура: `listner/` (config, state, recorder, transcriber, hotkey, paste, engine, app, ui/), `main.py`, `tests/`, `spike/` (проверочные скрипты и заметки).
+Структура: `listner/` (config, state, recorder, transcriber, hotkey, paste, engine, app, ui/), `main.py`, `tests/`, `scripts/` (сборка и релизы), `packaging/` (рецепт AppImage, иконка), `docs/`, `spike/` (проверочные скрипты и заметки).
+
+Как всё устроено и куда вносить правки: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Заметки для нейроагентов: [AGENTS.md](AGENTS.md) и `.cursor/rules/listner.mdc`.
+
+## Релизы и откат
+
+Версии идут по SemVer (`listner/__version__`), каждая версия помечена тегом `vX.Y.Z`, история изменений в [CHANGELOG.md](CHANGELOG.md). Версия видна в окне настроек и по `Listner --version`.
+
+```bash
+./scripts/deploy.sh patch -m "что изменено"   # правки: тесты -> коммит -> версия -> сборка -> установка в /opt
+./scripts/deploy.sh minor -m "..."            # новые функции (0.2.0 -> 0.3.0)
+./scripts/deploy.sh major -m "..."            # несовместимые изменения
+./scripts/versions.sh                          # где я: установленная версия, теги, сборки в dist/
+./scripts/rollback.sh                          # вернуться на предыдущий релиз
+./scripts/rollback.sh 0.2.0                    # вернуться на конкретную версию
+./scripts/install.sh [версия]                  # просто поставить сборку из dist/ (по умолчанию самую новую)
+./scripts/build_appimage.sh                    # только собрать dist/Listner-<версия>-x86_64.AppImage
+```
+
+- AppImage устанавливается как `/opt/Listner.AppImage`, ярлык меню `~/.local/share/applications/listner.desktop`, иконка `~/.local/share/icons/listner.png`.
+- Запись в `/opt` требует прав root: `install.sh` использует `sudo` (в терминале спросит пароль) или `pkexec` (графический запрос). Если права получить не удалось, сборка остаётся в `dist/` и скрипт печатает готовую команду.
+- В `dist/` хранятся последние 10 сборок; более старую версию `rollback.sh` пересоберёт из тега.
+- Откат не меняет исходники: после него можно продолжать разработку, следующий `deploy.sh` продолжит нумерацию от текущей версии в коде.
+- После установки новой версии закройте запущенный Listner (меню трея, «Выход») и запустите снова из меню.
+- Первая сборка скачивает базовый Python и зависимости (нужен интернет), следующие быстрее. Модель Whisper в AppImage не входит и берётся из `~/.cache/huggingface`.
 
 ## Ручной чек-лист
 

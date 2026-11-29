@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4cc96b"/>
+      <stop offset="1" stop-color="#1c7a35"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9f2e0"/>
+    </linearGradient>
+  </defs>
+  <!-- background tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="240" rx="112" fill="url(#shine)"/>
+  <!-- sound waves -->
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="20" opacity="0.45">
+    <path d="M118 176 A 120 120 0 0 0 118 288"/>
+    <path d="M394 176 A 120 120 0 0 1 394 288"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="20" opacity="0.25">
+    <path d="M78 144 A 170 170 0 0 0 78 320"/>
+    <path d="M434 144 A 170 170 0 0 1 434 320"/>
+  </g>
+  <!-- soft shadow of the microphone -->
+  <rect x="198" y="106" width="120" height="196" rx="60" fill="#0b3d19" opacity="0.28"/>
+  <!-- microphone -->
+  <rect x="196" y="92" width="120" height="196" rx="60" fill="url(#mic)"/>
+  <g fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="26">
+    <path d="M150 252 A 106 106 0 0 0 362 252"/>
+    <path d="M256 358 L256 410"/>
+    <path d="M196 418 L316 418"/>
+  </g>
+  <!-- grille lines on the capsule -->
+  <g stroke="#2b8a3e" stroke-linecap="round" stroke-width="9" opacity="0.35">
+    <path d="M226 150 L286 150"/>
+    <path d="M226 186 L286 186"/>
+    <path d="M226 222 L286 222"/>
+  </g>
+</svg>

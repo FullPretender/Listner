@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Listner
+GenericName=Voice dictation
+GenericName[ru]=Голосовая диктовка
+Comment=Local voice dictation (faster-whisper)
+Comment[ru]=Локальная голосовая диктовка (faster-whisper)
+Exec=listner
+Icon=listner
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+StartupWMClass=Listner

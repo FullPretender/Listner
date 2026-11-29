@@ -17,7 +17,31 @@ def is_enabled(path: Optional[Path] = None) -> bool:
     return (path or autostart_path()).exists()
 
 
-def set_enabled(enabled: bool, path: Optional[Path] = None, python: Optional[str] = None, main: Optional[str] = None) -> None:
+def exec_line(
+    python: Optional[str] = None,
+    main: Optional[str] = None,
+    appimage: Optional[str] = None,
+) -> str:
+    """Command for the .desktop `Exec=`.
+
+    Inside an AppImage the runtime sets $APPIMAGE (path of the .AppImage file); sys.executable would
+    point into a temporary mount that disappears on exit, so the AppImage itself must be started.
+    """
+    appimage = appimage or os.environ.get("APPIMAGE")
+    if appimage:
+        return f'"{appimage}" --hidden'
+    python = python or sys.executable
+    main = main or str(Path(__file__).resolve().parent.parent / "main.py")
+    return f'"{python}" "{main}" --hidden'
+
+
+def set_enabled(
+    enabled: bool,
+    path: Optional[Path] = None,
+    python: Optional[str] = None,
+    main: Optional[str] = None,
+    appimage: Optional[str] = None,
+) -> None:
     path = path or autostart_path()
     if not enabled:
         try:
@@ -25,15 +49,13 @@ def set_enabled(enabled: bool, path: Optional[Path] = None, python: Optional[str
         except FileNotFoundError:
             pass
         return
-    python = python or sys.executable
-    main = main or str(Path(__file__).resolve().parent.parent / "main.py")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         "[Desktop Entry]\n"
         "Type=Application\n"
         "Name=Listner\n"
         "Comment=Голосовая диктовка\n"
-        f'Exec="{python}" "{main}" --hidden\n'
+        f"Exec={exec_line(python, main, appimage)}\n"
         "Terminal=false\n"
         "X-GNOME-Autostart-enabled=true\n",
         encoding="utf-8",
