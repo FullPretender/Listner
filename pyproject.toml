@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "listner"
+dynamic = ["version"]
+description = "Local voice dictation for Linux (faster-whisper, X11)"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6-Essentials>=6.6",
+    "faster-whisper>=1.0",
+    "sounddevice>=0.4.6",
+    "numpy>=1.26",
+    "pynput>=1.7.6",
+]
+
+[project.scripts]
+listner = "listner.cli:run"
+
+[tool.setuptools.dynamic]
+version = { attr = "listner.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["listner*"]
