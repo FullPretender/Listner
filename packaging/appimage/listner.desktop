@@ -8,5 +8,5 @@ Comment[ru]=Локальная голосовая диктовка (faster-whisp
 Exec=listner
 Icon=listner
 Terminal=false
-Categories=AudioVideo;Audio;Utility;
+Categories=AudioVideo;Audio;
 StartupWMClass=Listner

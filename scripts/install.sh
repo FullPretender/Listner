@@ -67,7 +67,7 @@ Comment[ru]=Локальная голосовая диктовка (faster-whisp
 Exec=$TARGET
 Icon=$ICON_DST
 Terminal=false
-Categories=AudioVideo;Audio;Utility;
+Categories=AudioVideo;Audio;
 Keywords=dictation;speech;voice;microphone;whisper;диктовка;голос;
 StartupWMClass=Listner
 EOF
