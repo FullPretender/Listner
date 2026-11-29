@@ -3,6 +3,10 @@
 Формат: секция на каждую версию (SemVer), новые сверху. Записи добавляет `scripts/deploy.sh`
 из заголовков коммитов с предыдущего тега `vX.Y.Z`.
 
+## 0.2.1 - 2026-11-29
+
+- Fix desktop entry categories
+
 ## 0.2.0 - 2026-11-29
 
 - Green ready indicator, versioning, AppImage packaging, docs, deploy scripts
