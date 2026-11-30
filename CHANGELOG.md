@@ -3,6 +3,11 @@
 Формат: секция на каждую версию (SemVer), новые сверху. Записи добавляет `scripts/deploy.sh`
 из заголовков коммитов с предыдущего тега `vX.Y.Z`.
 
+## 0.2.2 - 2026-11-30
+
+- Publish AppImage via GitHub Releases; download link first in README
+- Polish README for public GitHub: clone-on-new-host quick start
+
 ## 0.2.1 - 2026-11-29
 
 - Fix desktop entry categories
