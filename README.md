@@ -9,12 +9,33 @@
 | Платформа | Linux, сессия **X11** (Wayland не поддерживается) |
 | Стек | Python 3.12, PySide6, sounddevice, pynput, faster-whisper |
 | Язык | русский |
-| Версия | см. `listner/__version__` / `CHANGELOG.md` |
+| Версия | см. [Releases](https://github.com/FullPretender/Listner/releases) / `CHANGELOG.md` |
 
-## Быстрый старт на новом хосте
+## Скачать AppImage
+
+Готовое приложение (~200 МБ) — без сборки и без Python:
+
+**[↓ Скачать последнюю версию](https://github.com/FullPretender/Listner/releases/latest)**
 
 ```bash
-# системные пакеты (Ubuntu/Debian)
+# системные пакеты (в AppImage их нет)
+sudo apt install xdotool xclip libportaudio2 libxcb-cursor0
+
+curl -L -o Listner.AppImage \
+  https://github.com/FullPretender/Listner/releases/latest/download/Listner-x86_64.AppImage
+chmod +x Listner.AppImage
+./Listner.AppImage
+```
+
+По желанию: `sudo install -m 755 Listner.AppImage /opt/Listner.AppImage` и ярлык из репозитория (`packaging/` / `scripts/install.sh`). При первом запуске скачивается модель Whisper `small` (~500 МБ), дальше интернет не нужен.
+
+В Assets релиза лежат и версионный файл `Listner-<версия>-x86_64.AppImage`, и стабильное имя `Listner-x86_64.AppImage` (ссылка выше всегда указывает на последний релиз).
+
+## Запуск из исходников
+
+Если хотите править код или собрать AppImage сами:
+
+```bash
 sudo apt install python3-venv xdotool xclip libportaudio2 libxcb-cursor0
 
 git clone git@github.com:FullPretender/Listner.git ~/Listner
@@ -29,7 +50,7 @@ python3 -m venv .venv
 
 Повторный запуск не создаёт второй экземпляр, а показывает окно уже запущенного. Автозапуск при входе в систему включается в настройках.
 
-Сборка и установка AppImage в `/opt` (опционально, после первого успешного запуска из исходников):
+Сборка и установка AppImage локально:
 
 ```bash
 ./scripts/build_appimage.sh
@@ -73,10 +94,10 @@ python3 -m venv .venv
 
 ## Релизы и откат
 
-Версии идут по SemVer (`listner/__version__`), каждая версия помечена тегом `vX.Y.Z`, история изменений в [CHANGELOG.md](CHANGELOG.md). Версия видна в окне настроек и по `./run.sh --version`.
+Версии идут по SemVer (`listner/__version__`), каждая версия помечена тегом `vX.Y.Z`, история изменений в [CHANGELOG.md](CHANGELOG.md). Готовый AppImage публикуется в [GitHub Releases](https://github.com/FullPretender/Listner/releases) (в git бинарник не коммитится — репозиторий остаётся лёгким для клонирования). Версия видна в окне настроек и по `./run.sh --version`.
 
 ```bash
-./scripts/deploy.sh patch -m "что изменено"   # правки: тесты → коммит → версия → сборка → установка в /opt
+./scripts/deploy.sh patch -m "что изменено"   # правки: тесты → коммит → версия → сборка → GitHub Release → установка в /opt
 ./scripts/deploy.sh minor -m "..."            # новые функции (0.2.0 → 0.3.0)
 ./scripts/deploy.sh major -m "..."            # несовместимые изменения
 ./scripts/versions.sh                          # где я: установленная версия, теги, сборки в dist/
@@ -105,7 +126,3 @@ python3 -m venv .venv
 8. Повторный `./run.sh` показывает уже работающее окно.
 9. Настройки: смена комбинации через «Изменить…», режима, микрофона применяются сразу.
 10. Автозапуск: включить — в `~/.config/autostart/listner.desktop` появился файл; выключить — исчез.
-
-## Лицензия
-
-Пока без отдельного файла лицензии: личный публичный проект. При необходимости добавьте `LICENSE` сами.

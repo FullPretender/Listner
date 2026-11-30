@@ -8,7 +8,7 @@
 #   major            incompatible changes          0.2.0 -> 1.0.0
 #
 # Steps: tests -> commit pending changes -> bump version + CHANGELOG -> release commit ->
-#        build AppImage -> tag vX.Y.Z -> install into /opt (needs sudo, see scripts/install.sh).
+#        build AppImage -> tag vX.Y.Z -> push + GitHub Release (AppImage) -> install into /opt.
 # If the build fails, the release commit is undone and the version is unchanged.
 set -euo pipefail
 
@@ -106,7 +106,57 @@ fi
 git tag -a "v$NEW" -m "Listner $NEW"
 say "Tagged v$NEW"
 
-# 8. Install
+# 8. Push and publish AppImage to GitHub Releases (stable + versioned asset names)
+APPIMAGE="$ROOT/dist/Listner-$NEW-x86_64.AppImage"
+STABLE="$ROOT/dist/Listner-x86_64.AppImage"
+SUMFILE="$ROOT/dist/Listner-$NEW-x86_64.AppImage.sha256"
+if git remote get-url origin >/dev/null 2>&1; then
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    say "Pushing to origin and creating GitHub Release v$NEW"
+    git push origin HEAD "v$NEW"
+    cp -f "$APPIMAGE" "$STABLE"
+    sha256sum "$APPIMAGE" > "$SUMFILE"
+    REL_NOTES="$(mktemp)"
+    {
+      echo "## Listner $NEW"
+      echo
+      echo "Скачайте **Listner-x86_64.AppImage** (или версионный файл) из Assets."
+      echo
+      echo "Системные пакеты (Ubuntu/Debian): \`sudo apt install xdotool xclip libportaudio2 libxcb-cursor0\`"
+      echo
+      echo '```bash'
+      echo "curl -L -o Listner.AppImage \\"
+      echo "  https://github.com/FullPretender/Listner/releases/latest/download/Listner-x86_64.AppImage"
+      echo "chmod +x Listner.AppImage && ./Listner.AppImage"
+      echo '```'
+      echo
+      echo "### Changelog"
+      echo
+      # section for this version until the next ## heading
+      awk -v ver="$NEW" '
+        $0 ~ "^## " ver " " {p=1; next}
+        p && /^## / {exit}
+        p {print}
+      ' CHANGELOG.md
+    } > "$REL_NOTES"
+    if gh release view "v$NEW" >/dev/null 2>&1; then
+      gh release upload "v$NEW" "$APPIMAGE" "$STABLE" "$SUMFILE" --clobber
+    else
+      gh release create "v$NEW" "$APPIMAGE" "$STABLE" "$SUMFILE" \
+        --title "Listner $NEW" \
+        --notes-file "$REL_NOTES"
+    fi
+    rm -f "$REL_NOTES"
+    say "GitHub Release: https://github.com/FullPretender/Listner/releases/tag/v$NEW"
+  else
+    echo "gh is not available or not logged in; skipped GitHub Release." >&2
+    echo "Push manually:  git push origin HEAD v$NEW" >&2
+  fi
+else
+  echo "No git remote 'origin'; skipped push / GitHub Release." >&2
+fi
+
+# 9. Install
 if [ "$INSTALL" -eq 1 ]; then
   if scripts/install.sh "$NEW"; then
     say "Deployed Listner $NEW"

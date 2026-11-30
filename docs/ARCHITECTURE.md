@@ -144,7 +144,7 @@ flowchart LR
 - Версия: `listner/__version__` (SemVer), релизы помечаются тегами `vX.Y.Z`, история в `CHANGELOG.md`. `listner/_build_info.py` генерируется при сборке (хэш коммита, дата, признак незакоммиченных правок) и в git не хранится.
 - Сборка: `scripts/build_appimage.sh` собирает `dist/Listner-<версия>-x86_64.AppImage` через `python-appimage` (рецепт в `packaging/appimage/`, зависимости из `pyproject.toml`). В `AppRun` Python запускается с `-I`, чтобы не импортировать код из текущей папки.
 - Установка: `scripts/install.sh` копирует AppImage в `/opt/Listner.AppImage` (нужен sudo) и ставит иконку и ярлык меню (`~/.local/share/applications/listner.desktop`).
-- Полный цикл: `scripts/deploy.sh [patch|minor|major] -m "сообщение"` (тесты, версия, коммит, тег, сборка, установка). Откат: `scripts/rollback.sh [версия]`, просмотр состояния: `scripts/versions.sh`. Подробности в `README.md` (раздел «Релизы и откат»).
+- Полный цикл: `scripts/deploy.sh [patch|minor|major] -m "сообщение"` (тесты, версия, коммит, тег, сборка, push + GitHub Release с AppImage, установка). В релизе два имени файла: `Listner-<версия>-x86_64.AppImage` и стабильное `Listner-x86_64.AppImage` (ссылка `…/releases/latest/download/Listner-x86_64.AppImage`). Сам бинарник в git не коммитится. Откат: `scripts/rollback.sh [версия]`, просмотр: `scripts/versions.sh`. Подробности в `README.md`.
 - Зависимости: `requirements.txt` (рантайм), `requirements-dev.txt` (+ pytest); dev-окружение `.venv`, окружение сборки `.venv-build` (только `python-appimage`).
 
 ## 13. Грабли
