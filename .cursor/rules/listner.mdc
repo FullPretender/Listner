@@ -12,5 +12,6 @@ alwaysApply: true
 - Из потоков pynput, `transcribe`, `model-load`, PortAudio в GUI только сигналы Qt; виджеты и `Engine` напрямую не трогать.
 - Меняете архитектуру, потоки, состояния, конфиг или упаковку: обновите `docs/ARCHITECTURE.md` в том же изменении.
 - Версию (`listner/__version__`) руками не меняйте: её поднимает `scripts/deploy.sh`.
-- После завершённых правок и зелёных тестов выполняйте `./scripts/deploy.sh patch -m "что изменено"` (`minor` для новых функций, `major` для несовместимых). Скрипт публикует AppImage в GitHub Releases. Если установка в `/opt` требует пароль sudo, скажите пользователю запустить `./scripts/install.sh` в своём терминале. Откат: `./scripts/rollback.sh [версия]`, состояние: `./scripts/versions.sh`.
+- Правки только в README/docs/AGENTS/тестах/tooling: `git commit` + `git push` (без bump версии и без AppImage). `./scripts/deploy.sh -m "…"` сам так сделает, если нет изменений в коде приложения.
+- Изменился код или упаковка: после зелёных тестов `./scripts/deploy.sh patch -m "…"` (`minor`/`major` по смыслу) — версия, AppImage, GitHub Release, `/opt`. Если установка в `/opt` требует sudo, скажите пользователю `./scripts/install.sh`. Откат: `./scripts/rollback.sh`, состояние: `./scripts/versions.sh`.
 - Не деплойте, если пользователь просил этого не делать или работа черновая.

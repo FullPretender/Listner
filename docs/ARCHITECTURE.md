@@ -137,14 +137,14 @@ flowchart LR
 
 ## 11. Тесты
 
-`.venv/bin/python -m pytest` (папка `tests/`, см. `pytest.ini`). Покрыто: машина состояний, конфиг, фильтры и проверки аудио, ресемплинг, логика хоткея (на синтетических событиях), команды вставки (подменённый `run`), автозапуск, версия и `--version`, дымовые тесты GUI (offscreen Qt), интеграционный тест модели на тишине и шуме (пропускается, если модель не скачана). Живые проверки (микрофон, трей, `xdotool`, хоткей) делаются вручную по чек-листу в `README.md`.
+`.venv/bin/python -m pytest` (папка `tests/`, см. `pytest.ini`). Покрыто: машина состояний, конфиг, фильтры и проверки аудио, ресемплинг, логика хоткея (на синтетических событиях), команды вставки (подменённый `run`), автозапуск, версия и `--version`, дымовые тесты GUI (offscreen Qt), интеграционный тест модели на тишине и шуме (пропускается, если модель не скачана). Живые проверки (микрофон, трей, `xdotool`, хоткей) делаются вручную.
 
 ## 12. Упаковка, версии и деплой
 
 - Версия: `listner/__version__` (SemVer), релизы помечаются тегами `vX.Y.Z`, история в `CHANGELOG.md`. `listner/_build_info.py` генерируется при сборке (хэш коммита, дата, признак незакоммиченных правок) и в git не хранится.
 - Сборка: `scripts/build_appimage.sh` собирает `dist/Listner-<версия>-x86_64.AppImage` через `python-appimage` (рецепт в `packaging/appimage/`, зависимости из `pyproject.toml`). В `AppRun` Python запускается с `-I`, чтобы не импортировать код из текущей папки.
 - Установка: `scripts/install.sh` копирует AppImage в `/opt/Listner.AppImage` (нужен sudo) и ставит иконку и ярлык меню (`~/.local/share/applications/listner.desktop`).
-- Полный цикл: `scripts/deploy.sh [patch|minor|major] -m "сообщение"` (тесты, версия, коммит, тег, сборка, push + GitHub Release с AppImage, установка). В релизе два имени файла: `Listner-<версия>-x86_64.AppImage` и стабильное `Listner-x86_64.AppImage` (ссылка `…/releases/latest/download/Listner-x86_64.AppImage`). Сам бинарник в git не коммитится. Откат: `scripts/rollback.sh [версия]`, просмотр: `scripts/versions.sh`. Подробности в `README.md`.
+- `scripts/deploy.sh`: если с последнего тега менялись только docs/тесты/tooling — коммит + push, без новой версии и без AppImage. Если затронуты `listner/`, `packaging/`, `pyproject.toml` и т.п. — полный цикл (тесты, версия, тег, сборка, GitHub Release, `/opt`). `--force` принудительно полный релиз. В релизе: `Listner-<версия>-x86_64.AppImage` и стабильное `Listner-x86_64.AppImage`. Бинарник в git не коммитится. Откат: `scripts/rollback.sh`, состояние: `scripts/versions.sh`.
 - Зависимости: `requirements.txt` (рантайм), `requirements-dev.txt` (+ pytest); dev-окружение `.venv`, окружение сборки `.venv-build` (только `python-appimage`).
 
 ## 13. Грабли
