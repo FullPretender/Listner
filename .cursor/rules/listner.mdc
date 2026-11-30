@@ -13,5 +13,5 @@ alwaysApply: true
 - Меняете архитектуру, потоки, состояния, конфиг или упаковку: обновите `docs/ARCHITECTURE.md` в том же изменении.
 - Версию (`listner/__version__`) руками не меняйте: её поднимает `scripts/deploy.sh`.
 - Правки только в README/docs/AGENTS/тестах/tooling: `git commit` + `git push` (без bump версии и без AppImage). `./scripts/deploy.sh -m "…"` сам так сделает, если нет изменений в коде приложения.
-- Изменился код или упаковка: после зелёных тестов `./scripts/deploy.sh patch -m "…"` (`minor`/`major` по смыслу) — версия, AppImage, GitHub Release, `/opt`. Если установка в `/opt` требует sudo, скажите пользователю `./scripts/install.sh`. Откат: `./scripts/rollback.sh`, состояние: `./scripts/versions.sh`.
+- Изменился код или упаковка: после зелёных тестов `./scripts/deploy.sh patch -m "…"` (`minor`/`major` по смыслу) — версия, AppImage, push, `/opt`. GitHub Release с AppImage — только вручную по просьбе пользователя. Если установка в `/opt` требует sudo, скажите пользователю `./scripts/install.sh`. Откат: `./scripts/rollback.sh`, состояние: `./scripts/versions.sh`.
 - Не деплойте, если пользователь просил этого не делать или работа черновая.
